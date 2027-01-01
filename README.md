@@ -6,7 +6,7 @@
 
 Entry for the make.fun competition "Three Stamped Days: The Build Log Judge".
 
-`main.py` (Python standard library only) writes the day-1 build-log text — Margin Notebook opened, its first stamped day of work, and the note that day 2 of 3 is next — to `/output/entry.txt`. The program validates the four-line record before writing it.
+`main.py` (Python standard library only) writes the final day-3 build-log text — Margin Notebook's three stamped days, RIBBON, NICKEL and LADDER, ending with the company on sale — to `entry.txt` beside itself. The program validates the six-line, 1,000-character record before writing it.
 
 Run it with:
 
