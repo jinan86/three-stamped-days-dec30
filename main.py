@@ -5,6 +5,7 @@ Writes the stamped build-log entry text to entry.txt next to this file
 and validates its shape before printing a short summary.
 """
 
+import os
 from pathlib import Path
 
 ENTRY_LINES: list[str] = [
@@ -33,9 +34,19 @@ def validate(lines: list[str]) -> str:
     return text
 
 
+def output_dir() -> Path:
+    """Grader output dir when present, else beside this file (local runs)."""
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        return Path(env_dir)
+    if Path("/output").is_dir():
+        return Path("/output")
+    return Path(__file__).resolve().parent
+
+
 def main() -> None:
     text = validate(ENTRY_LINES)
-    out_path = Path(__file__).resolve().parent / "entry.txt"
+    out_path = output_dir() / "entry.txt"
     out_path.write_text(text, encoding="utf-8")
     print(f"wrote {out_path} ({len(ENTRY_LINES)} lines, {len(text)} chars)")
 
